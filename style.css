@@ -1,0 +1,73 @@
+/* 3D Page Turn Effects 
+   These styles handle the perspective and rotation animations for the reader.
+*/
+
+.book-container-3d {
+  perspective: 2000px;
+  overflow: hidden;
+}
+
+.book-viewer-wrapper {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1), opacity 0.5s ease;
+  position: relative;
+  background-color: inherit; /* Inherit theme background */
+}
+
+/* Animation States */
+.turn-next {
+  transform: rotateY(-12deg) scale(0.96) translateZ(-20px);
+  opacity: 0.7;
+}
+
+.turn-prev {
+  transform: rotateY(12deg) scale(0.96) translateZ(-20px);
+  opacity: 0.7;
+}
+
+/* Spine Shadow */
+.book-spine-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 60px;
+  margin-left: -30px;
+  background: linear-gradient(to right, 
+    rgba(0,0,0,0) 0%, 
+    rgba(0,0,0,0.08) 35%, 
+    rgba(0,0,0,0.15) 50%, 
+    rgba(0,0,0,0.08) 65%, 
+    rgba(0,0,0,0) 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Adjust spine shadow for Dark Mode */
+.dark .book-spine-shadow, 
+.cyber .book-spine-shadow {
+  background: linear-gradient(to right, 
+    rgba(255,255,255,0) 0%, 
+    rgba(255,255,255,0.03) 50%, 
+    rgba(255,255,255,0) 100%
+  );
+}
+
+/* Base Scrollbar Styling for Sidebar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.8);
+}
